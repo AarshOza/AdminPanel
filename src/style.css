@@ -1,0 +1,23 @@
+/* Keep the footer at the bottom of short pages. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-footer {
+  margin-top: auto !important;
+}
+
+.ql-editor {
+  min-height: 8rem;
+}
+
+/* Bootstrap 4 spaced stacked full-width buttons; 5 does not. */
+#actions .row {
+  row-gap: 0.5rem;
+}
+
+.btn.w-100 + .btn.w-100 {
+  margin-top: 0.5rem;
+}

@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://kit.fontawesome.com/40a3572c09.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
 
-  <link rel='stylesheet' href='css/style.css'>
-  <title>AdminPanel</title>
+  <title>Categories · Admin Panel</title>
+  <link rel="icon" href="data:,">
 </head>
 <body class="d-flex flex-column" style="min-height: 100vh">
 <div class="flex-fill">
-  <nav class="navbar navbar-expand-sm navbar-dark bg-dark p-0">
+  <nav class="navbar navbar-expand-sm bg-dark p-0" data-bs-theme="dark">
     <div class="container">
       <a href="index.html" class="navbar-brand">Admin Panel</a>
-      <button class="navbar-toggler" data-toggle='collapse' data-target='#navbarCollapse'>
+      <button type="button" class="navbar-toggler" aria-label="Toggle navigation" data-bs-toggle='collapse' data-bs-target='#navbarCollapse'>
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -32,12 +30,12 @@
             <a href="users.html" class="nav-link">Users</a>
           </li>
         </ul>
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item dropdown mr-3">
-              <a href="#" class="nav-link dropdown-toggle" data-toggle='dropdown'>
-                <i class="fas fa-user"></i>Welcome Aarsh
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown me-3">
+              <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">
+                <i class="fas fa-user"></i> Welcome Aarsh
               </a>
-              <div class="dropdown-menu">
+              <div class="dropdown-menu" data-bs-theme="light">
                 <a href="profile.html" class="dropdown-item">
                   <i class="fas fa-user-circle"></i>
                   Profile
@@ -76,12 +74,10 @@
   <section id="search" class="py-4 mb-4 bg-light">
     <div class="container">
       <div class="row">
-        <div class="col-md-6 ml-auto">
+        <div class="col-md-6 ms-auto">
           <div class="input-group">
-            <input type="text" class="form-control" placeholder='Search Categories ...'>
-            <div class="input-group-append">
-              <button class="btn btn-success ">Search</button>
-            </div>
+            <input type="text" class="form-control" aria-label='Search' placeholder='Search Categories ...'>
+<button class="btn btn-success ">Search</button>
           </div>
         </div>
       </div>
@@ -99,8 +95,8 @@
               <h4>Latest Categories</h4>
             </div>
             <table class="table table-striped">
-              <thead class='thead-dark'>
-                <t>
+              <thead class='table-dark'>
+                <tr>
                   <th>#</th>
                   <th>Title</th>
                   <th>Date</th>
@@ -171,7 +167,7 @@
       <div class="row">
         <div class="col">
           <p class="lead text-center">
-            Copyright &copy; <span id='date'></span> Admin Panel
+            Copyright &copy; <span id="year"></span> Admin Panel
           </p>
         </div>
       </div>
@@ -179,16 +175,7 @@
   </footer>
 
 
-  <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
 
-<script>
-  
-  // Get the current year of copyright
-  $('#year').text(new Date().getFullYear());
-
-
-</script>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

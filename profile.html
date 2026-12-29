@@ -3,17 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://kit.fontawesome.com/40a3572c09.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
 
-  <link rel='stylesheet' href='css/style.css'>
-  <title>AdminPanel</title>
+  <title>Profile · Admin Panel</title>
+  <link rel="icon" href="data:,">
 </head>
 <body>
-  <nav class="navbar navbar-expand-sm navbar-dark bg-dark p-0">
+  <nav class="navbar navbar-expand-sm bg-dark p-0" data-bs-theme="dark">
     <div class="container">
       <a href="index.html" class="navbar-brand">Admin Panel</a>
-      <button class="navbar-toggler" data-toggle='collapse' data-target='#navbarCollapse'>
+      <button type="button" class="navbar-toggler" aria-label="Toggle navigation" data-bs-toggle='collapse' data-bs-target='#navbarCollapse'>
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -31,12 +29,12 @@
             <a href="users.html" class="nav-link">Users</a>
           </li>
         </ul>
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item dropdown mr-3">
-              <a href="#" class="nav-link dropdown-toggle" data-toggle='dropdown'>
-                <i class="fas fa-user"></i>Welcome Aarsh
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown me-3">
+              <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">
+                <i class="fas fa-user"></i> Welcome Aarsh
               </a>
-              <div class="dropdown-menu">
+              <div class="dropdown-menu" data-bs-theme="light">
                 <a href="profile.html" class="dropdown-item">
                   <i class="fas fa-user-circle"></i>
                   Profile
@@ -76,17 +74,17 @@
     <div class="container">
       <div class="row">
         <div class="col-md-3">
-          <a href="index.html" class="btn btn-light btn-block">
-            <i class="fas fa-arror-left"></i> Back To Dashboard
+          <a href="index.html" class="btn btn-light w-100">
+            <i class="fas fa-arrow-left"></i> Back To Dashboard
           </a>
         </div>
         <div class="col-md-3">
-          <a href="index.html" class="btn btn-success btn-block">
+          <a href="index.html" class="btn btn-success w-100">
             <i class="fas fa-lock"></i> Change Password
           </a>
         </div>
         <div class="col-md-3">
-          <a href="index.html" class="btn btn-danger btn-block">
+          <a href="index.html" class="btn btn-danger w-100">
             <i class="fas fa-trash"></i> Delete Account
           </a>
         </div>
@@ -106,17 +104,17 @@
             </div>
             <div class="card-body">
               <form>
-                <div class="form-group">
-                  <label for="name">Name</label>
-                  <input type="text" class="form-control" value='Aarsh'>
+                <div class="mb-3">
+                  <label for="profile-name-1">Name</label>
+                  <input id="profile-name-1" type="text" class="form-control" value='Aarsh'>
                 </div>
-                <div class="form-group">
-                  <label for="email">Email</label>
-                  <input type="email" class="form-control" value='abc@xyz.com'>
+                <div class="mb-3">
+                  <label for="profile-email-1">Email</label>
+                  <input id="profile-email-1" type="email" class="form-control" value='abc@xyz.com'>
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <label for="bio ">Bio</label>
-                  <textarea class="form-control" name='editor1'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Cumque dolorum sint ab harum tempora nesciunt ut magnam, autem corporis voluptate.</textarea>
+                  <div data-editor="Bio">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Cumque dolorum sint ab harum tempora nesciunt ut magnam, autem corporis voluptate.</div>
                 </div>
               </form>
             </div>
@@ -124,9 +122,9 @@
         </div>
         <div class="col-md-3">
           <h3>Your Avatar</h3>
-          <img src="img/avatar.png" alt="" class="d-block img-fluid mb-3">
-          <button class="btn btn-primary btn-block">Edit Image</button>
-          <button class="btn btn-danger btn-block">Delete Image</button>
+          <img src="img/avatar.png" alt="Avatar placeholder" class="d-block img-fluid mb-3">
+          <button class="btn btn-primary w-100">Edit Image</button>
+          <button class="btn btn-danger w-100">Delete Image</button>
         </div>
       </div>
     </div>
@@ -139,7 +137,7 @@
       <div class="row">
         <div class="col">
           <p class="lead text-center">
-            Copyright &copy; <span id='date'></span> Admin Panel
+            Copyright &copy; <span id="year"></span> Admin Panel
           </p>
         </div>
       </div>
@@ -150,46 +148,41 @@
 
   <!-- ADD POST MODALS -->
 
-  <div class="modal fade" id="addPostmodal">
+  <div class="modal fade" id="addPostModal">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header bg-primary text-white">
           <h5 class="modal-title">Add Post</h5>
-          <button class="close" data-dismiss='modal'>
-            <span>&times;</span>
-          </button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <form>
-            <div class="form-group">
-              <label for="title">Title</label>
-              <input type="text" class="form-control">
+            <div class="mb-3">
+              <label for="profile-title-1">Title</label>
+              <input id="profile-title-1" type="text" class="form-control">
             </div>
-            <div class="form-group">
-              <label for="categories">Categories</label>
-              <select class="form-control">
+            <div class="mb-3">
+              <label for="profile-categories-1">Categories</label>
+              <select id="profile-categories-1" class="form-select">
                 <option value="">Web Development</option>
                 <option value="">Tech Gadgets</option>
                 <option value="">Business</option>
                 <option value="">Health and Wellness</option>
               </select>
             </div>
-            <div class="form-group">
+            <div class="mb-3">
               <label for="image">Upload image</label>
-              <div class="custom-file">
-                <input type="file" class="custom-file-input" id='image'>
-                <label for="image" class="custom-file-label">Choose File</label>
-              </div>
+              <input type="file" class="form-control" id="image">
               <small class="form-text text-muted">Max size 3mb</small>
             </div>
-            <div class="form-group">
+            <div class="mb-3">
               <label for="body">Body</label>
-              <textarea name='editor1' class='form-control'></textarea>
+              <div data-editor="Bio"></div>
             </div>
           </form>
         </div>
         <div class="modal-footer">
-          <button class="btn btn-primary" data-dismiss='modal'>Save Changes</button>
+          <button class="btn btn-primary" data-bs-dismiss='modal'>Save Changes</button>
         </div>
       </div>
     </div>
@@ -197,25 +190,23 @@
 
   <!-- ADD CATEGORY MODALS -->
 
-  <div class="modal fade" id="addCategorymodal">
+  <div class="modal fade" id="addCategoryModal">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header bg-success text-white">
           <h5 class="modal-title">Add Category</h5>
-          <button class="close" data-dismiss='modal'>
-            <span>&times;</span>
-          </button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <form>
-            <div class="form-group">
-              <label for="title">Title</label>
-              <input type="text" class="form-control">
+            <div class="mb-3">
+              <label for="profile-title-2">Title</label>
+              <input id="profile-title-2" type="text" class="form-control">
             </div>
           </form>
         </div>
         <div class="modal-footer">
-          <button class="btn btn-success" data-dismiss='modal'>Save Changes</button>
+          <button class="btn btn-success" data-bs-dismiss='modal'>Save Changes</button>
         </div>
       </div>
     </div>
@@ -223,54 +214,41 @@
 
   <!-- ADD USER MODALS -->
 
-  <div class="modal fade" id="addUsermodal">
+  <div class="modal fade" id="addUserModal">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header bg-warning text-white">
           <h5 class="modal-title">Add User</h5>
-          <button class="close" data-dismiss='modal'>
-            <span>&times;</span>
-          </button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <form>
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" class="form-control">
+            <div class="mb-3">
+              <label for="profile-name-2">Name</label>
+              <input id="profile-name-2" type="text" class="form-control">
             </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" class="form-control">
+            <div class="mb-3">
+              <label for="profile-email-2">Email</label>
+              <input id="profile-email-2" type="email" class="form-control">
             </div>
-            <div class="form-group">
-              <label for="password">Password</label>
-              <input type="password" class="form-control">
+            <div class="mb-3">
+              <label for="profile-password-1">Password</label>
+              <input id="profile-password-1" type="password" class="form-control">
             </div>
-            <div class="form-group"> 
-              <label for="password2">Confirm Password</label>
-              <input type="password" class="form-control">
+            <div class="mb-3"> 
+              <label for="profile-confirm-password-1">Confirm Password</label>
+              <input id="profile-confirm-password-1" type="password" class="form-control">
             </div>
           </form>
         </div>
         <div class="modal-footer">
-          <button class="btn btn-warning" data-dismiss='modal'>Save Changes</button>
+          <button class="btn btn-warning" data-bs-dismiss='modal'>Save Changes</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-<script src="https://cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
 
-<script>
-  
-  // Get the current year of copyright
-  $('#year').text(new Date().getFullYear());
-
-  CKEDITOR.replace( 'editor1' );
-
-</script>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

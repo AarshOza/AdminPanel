@@ -40,6 +40,10 @@ Plain HTML pages, [Bootstrap 5](https://getbootstrap.com), [Font Awesome Free](h
 
 The header, menu and footer are repeated in each page, so change them in all eight.
 
+## Roadmap
+
+What could come next is in [ROADMAP.md](ROADMAP.md).
+
 ## Changes in 2026
 
 Modernized with [Claude Code](https://claude.com/claude-code). The original is in the git history.
